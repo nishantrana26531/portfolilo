@@ -1,0 +1,1466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nishant Rana | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #080812;
+    --purple: #a78bfa;
+    --cyan: #55e6d2;
+    --gray: #aaa;
+}
+
+body {
+    background: var(--bg);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(150px);
+    opacity: .16;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::before {
+    background: #783cf5;
+    top: 10%;
+    left: -150px;
+}
+
+body::after {
+    background: #00d9c5;
+    bottom: 0;
+    right: -150px;
+}
+
+/* ================= HEADER ================= */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #080812ef;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #ffffff15;
+    z-index: 1000;
+}
+
+.logo {
+    font: 700 28px 'Space Grotesk';
+    color: white;
+    text-decoration: none;
+}
+
+.logo span,
+footer h3 span {
+    color: var(--purple);
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--purple);
+}
+
+.top-social {
+    display: flex;
+    gap: 10px;
+}
+
+.top-social a {
+    color: white;
+    text-decoration: none;
+    border: 1px solid #ffffff35;
+    padding: 9px 13px;
+    border-radius: 25px;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.top-social a:hover {
+    background: var(--purple);
+    color: black;
+}
+
+.menu {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 140px 12% 90px;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 760px;
+    animation: slideIn 1.2s ease;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border: 1px solid #ffffff30;
+    border-radius: 30px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #bbb;
+    margin-bottom: 30px;
+}
+
+.badge span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #55e6a5;
+    box-shadow: 0 0 12px #55e6a5;
+}
+
+.hero h3 {
+    color: #aaa;
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.hero h1 {
+    font: 700 clamp(55px,8vw,95px)/1.08 'Space Grotesk';
+    letter-spacing: -5px;
+    margin: 10px 0;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg,var(--purple),var(--cyan));
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero h2 {
+    font-size: 25px;
+    margin-top: 22px;
+    font-weight: 500;
+}
+
+.hero h2 span {
+    color: var(--purple);
+}
+
+.cursor {
+    display: inline-block;
+    height: 23px;
+    width: 2px;
+    background: var(--purple);
+    animation: blink .7s infinite;
+}
+
+.hero p {
+    color: var(--gray);
+    max-width: 560px;
+    font-size: 14px;
+    line-height: 2;
+    margin-top: 20px;
+}
+
+/* ================= BUTTONS ================= */
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 27px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.primary {
+    background: var(--purple);
+    color: #080812;
+}
+
+.primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #a78bfa70;
+}
+
+.secondary {
+    color: white;
+    border: 1px solid #ffffff40;
+}
+
+.secondary:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.call-btn {
+    background: #168c53;
+    color: white;
+    border: 1px solid #168c53;
+}
+
+.call-btn:hover {
+    background: #20ad69;
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px #168c5370;
+}
+
+/* ================= SOCIAL MEDIA ================= */
+
+.social-connect {
+    margin-top: 45px;
+    max-width: 680px;
+}
+
+.social-connect h3 {
+    font-size: 12px;
+    color: var(--cyan);
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.social-cards {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 13px;
+}
+
+.social-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 17px 12px;
+    background: #151528;
+    border: 1px solid #ffffff25;
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    transition: .4s;
+    min-width: 0;
+}
+
+.social-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--purple);
+    box-shadow: 0 10px 30px #a78bfa30;
+}
+
+.social-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.facebook .social-icon {
+    background: #1877F2;
+}
+
+.tiktok .social-icon {
+    background: #252525;
+}
+
+.whatsapp .social-icon {
+    background: #168C53;
+}
+
+.github .social-icon {
+    background: #333;
+    color: white;
+}
+
+.github:hover {
+    border-color: var(--cyan);
+}
+
+.social-card h4 {
+    font-size: 12px;
+}
+
+.social-card p {
+    color: #aaa;
+    font-size: 9px;
+    margin-top: 4px;
+}
+
+.arrow {
+    margin-left: auto;
+    color: var(--purple);
+}
+
+/* ================= DECORATIVE CIRCLES ================= */
+
+.circle {
+    position: absolute;
+    border: 1px solid #a78bfa30;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: rotate 20s linear infinite;
+}
+
+.circle.one {
+    width: 330px;
+    height: 330px;
+    right: 8%;
+    top: 28%;
+}
+
+.circle.two {
+    width: 210px;
+    height: 210px;
+    right: 14%;
+    top: 38%;
+    border-color: #55e6d230;
+    animation-direction: reverse;
+}
+
+/* ================= COMMON SECTIONS ================= */
+
+section:not(.hero) {
+    padding: 100px 10%;
+}
+
+.section-label {
+    text-align: center;
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    text-align: center;
+    font: 700 clamp(35px,5vw,55px) 'Space Grotesk';
+    margin-bottom: 50px;
+}
+
+.section-title span {
+    color: var(--purple);
+}
+
+/* ================= ABOUT ================= */
+
+.about-box {
+    max-width: 850px;
+    margin: auto;
+    padding: 45px;
+    text-align: center;
+    background: #ffffff08;
+    border: 1px solid #ffffff20;
+    border-radius: 15px;
+    transition: .4s;
+}
+
+.about-box:hover {
+    transform: translateY(-7px);
+    border-color: var(--purple);
+}
+
+.about-box h3 {
+    font: 600 27px 'Space Grotesk';
+    margin-bottom: 20px;
+}
+
+.about-box h3 span {
+    color: var(--purple);
+}
+
+.about-box p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 2.1;
+}
+
+/* ================= EDUCATION ================= */
+
+.education {
+    position: relative;
+    overflow: hidden;
+}
+
+.education-container {
+    max-width: 900px;
+    margin: auto;
+    position: relative;
+}
+
+.education-container::before {
+    content: "";
+    position: absolute;
+    left: 28px;
+    top: 15px;
+    bottom: 15px;
+    width: 2px;
+    background: linear-gradient(
+        to bottom,
+        var(--purple),
+        var(--cyan)
+    );
+}
+
+.education-card {
+    position: relative;
+    margin-bottom: 30px;
+    margin-left: 65px;
+    padding: 30px;
+    background: #131326;
+    border: 1px solid #ffffff20;
+    border-radius: 15px;
+    transition: .4s;
+}
+
+.education-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--purple);
+    box-shadow: 0 10px 30px #a78bfa25;
+}
+
+.education-icon {
+    position: absolute;
+    left: -65px;
+    top: 25px;
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #1b1935;
+    border: 2px solid var(--purple);
+    color: var(--cyan);
+    font-size: 23px;
+    z-index: 2;
+}
+
+.education-card h3 {
+    font: 600 21px 'Space Grotesk';
+    color: white;
+    margin-bottom: 10px;
+}
+
+.education-card h3 span {
+    color: var(--purple);
+}
+
+.education-card h4 {
+    font-size: 14px;
+    color: var(--cyan);
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.education-card p {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.education-year {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 6px 15px;
+    border: 1px solid #a78bfa50;
+    border-radius: 20px;
+    color: var(--purple);
+    font-size: 11px;
+}
+
+.education-status {
+    display: inline-block;
+    margin-top: 12px;
+    margin-left: 8px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #55e6d220;
+    color: var(--cyan);
+    font-size: 10px;
+}
+
+/* ================= SKILLS ================= */
+
+.skills {
+    background: #10102080;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 20px;
+}
+
+.skill-card {
+    padding: 30px 24px;
+    background: #131326;
+    border: 1px solid #ffffff18;
+    border-radius: 12px;
+    transition: .4s;
+}
+
+.skill-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--purple);
+    box-shadow: 0 10px 30px #a78bfa25;
+}
+
+.skill-icon {
+    font: 700 32px 'Space Grotesk';
+    color: var(--purple);
+    margin-bottom: 20px;
+}
+
+.skill-card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.skill-card p {
+    font-size: 11px;
+    color: var(--gray);
+}
+
+.skill-bar {
+    height: 5px;
+    background: #ffffff18;
+    border-radius: 10px;
+    margin-top: 25px;
+    overflow: hidden;
+}
+
+.skill-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,var(--purple),var(--cyan));
+    transition: width 1.5s ease;
+}
+
+/* ================= CONTACT ================= */
+
+.contact-box {
+    max-width: 750px;
+    margin: auto;
+    padding: 55px 25px;
+    text-align: center;
+    border: 1px solid #a78bfa45;
+    border-radius: 15px;
+    background: linear-gradient(135deg,#a78bfa18,#55e6d210);
+}
+
+.contact-box h3 {
+    font: 700 38px 'Space Grotesk';
+}
+
+.contact-box h3 span {
+    color: var(--purple);
+}
+
+.contact-box p {
+    color: var(--gray);
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.contact-details {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.phone-number {
+    color: var(--cyan);
+    font-size: 17px;
+    text-decoration: none;
+}
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+    text-align: center;
+    padding: 35px;
+    background: #101020;
+    border-top: 1px solid #ffffff15;
+}
+
+footer h3 {
+    font: 700 27px 'Space Grotesk';
+}
+
+footer p {
+    color: #777;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+/* ================= BACK TO TOP ================= */
+
+.top-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: var(--purple);
+    color: black;
+    font-size: 22px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: .3s;
+    z-index: 999;
+}
+
+.top-btn.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ================= ANIMATIONS ================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+@media(max-width:1100px) {
+
+    nav {
+        gap: 13px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .top-social a {
+        padding: 8px;
+    }
+
+}
+
+@media(max-width:900px) {
+
+    .circle {
+        opacity: .3;
+    }
+
+    header {
+        padding: 18px 5%;
+    }
+
+}
+
+@media(max-width:768px) {
+
+    .menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        padding: 25px 8%;
+        background: #101020;
+        flex-direction: column;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .top-social {
+        display: none;
+    }
+
+    .hero {
+        padding: 130px 7% 80px;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    section:not(.hero) {
+        padding: 80px 7%;
+    }
+
+    .social-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .about-box {
+        padding: 30px 20px;
+    }
+
+    .circle {
+        display: none;
+    }
+
+    .contact-box h3 {
+        font-size: 30px;
+    }
+
+    .education-card {
+        margin-left: 55px;
+        padding: 22px 18px;
+    }
+
+    .education-icon {
+        left: -55px;
+        width: 45px;
+        height: 45px;
+        font-size: 19px;
+    }
+
+    .education-container::before {
+        left: 22px;
+    }
+
+    .education-card h3 {
+        font-size: 18px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,*::before,*::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <a href="#home" class="logo">NR<span>.</span></a>
+
+    <nav id="navbar">
+
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+    <div class="top-social">
+
+        <a href="https://www.facebook.com/share/1Et3ByPUAk/"
+           target="_blank" rel="noopener noreferrer">
+            Facebook ↗
+        </a>
+
+        <a href="https://www.tiktok.com/@nishant.rana6"
+           target="_blank" rel="noopener noreferrer">
+            TikTok ↗
+        </a>
+
+        <a href="https://github.com/nishantrana26531"
+           target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+        </a>
+
+    </div>
+
+    <button class="menu" id="menuBtn" aria-label="Open menu">
+        ☰
+    </button>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="circle one"></div>
+    <div class="circle two"></div>
+
+    <div class="hero-content">
+
+        <div class="badge">
+            <span></span>
+            WELCOME TO MY PORTFOLIO
+        </div>
+
+        <h3>Hello, I'm</h3>
+
+        <h1>
+            Nishant<br>
+            <span>Rana.</span>
+        </h1>
+
+        <h2>
+            I'm a <span id="typing"></span>
+            <i class="cursor"></i>
+        </h2>
+
+        <p>
+            Welcome to my digital world.
+            I am passionate about technology,
+            creativity and building modern digital
+            experiences. I love turning creative ideas
+            into reality through code and design.
+        </p>
+
+        <div class="buttons">
+
+            <a href="#contact" class="btn primary">
+                Contact Me ↗
+            </a>
+
+            <a href="#about" class="btn secondary">
+                Explore More ↓
+            </a>
+
+            <a href="tel:+9779764426531" class="btn call-btn">
+                ☎ Call Me
+            </a>
+
+        </div>
+
+        <!-- SOCIAL MEDIA -->
+
+        <div class="social-connect">
+
+            <h3>CONNECT WITH ME</h3>
+
+            <div class="social-cards">
+
+                <a class="social-card facebook"
+                   href="https://www.facebook.com/share/1Et3ByPUAk/"
+                   target="_blank" rel="noopener noreferrer">
+
+                    <span class="social-icon">f</span>
+
+                    <div>
+                        <h4>Facebook</h4>
+                        <p>Follow my profile</p>
+                    </div>
+
+                    <span class="arrow">↗</span>
+
+                </a>
+
+                <a class="social-card tiktok"
+                   href="https://www.tiktok.com/@nishant.rana6"
+                   target="_blank" rel="noopener noreferrer">
+
+                    <span class="social-icon">♪</span>
+
+                    <div>
+                        <h4>TikTok</h4>
+                        <p>Follow my TikTok</p>
+                    </div>
+
+                    <span class="arrow">↗</span>
+
+                </a>
+
+                <a class="social-card whatsapp"
+                   href="https://wa.me/9779764426531?text=Hello%20Nishant%2C%20I%20visited%20your%20portfolio."
+                   target="_blank" rel="noopener noreferrer">
+
+                    <span class="social-icon">☏</span>
+
+                    <div>
+                        <h4>WhatsApp</h4>
+                        <p>Send me a message</p>
+                    </div>
+
+                    <span class="arrow">↗</span>
+
+                </a>
+
+                <a class="social-card github"
+                   href="https://github.com/nishantrana26531"
+                   target="_blank" rel="noopener noreferrer">
+
+                    <span class="social-icon">⌘</span>
+
+                    <div>
+                        <h4>GitHub</h4>
+                        <p>Explore my projects</p>
+                    </div>
+
+                    <span class="arrow">↗</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section class="reveal" id="about">
+
+    <div class="section-label">01 / ABOUT ME</div>
+
+    <h2 class="section-title">
+        About <span>Me</span>
+    </h2>
+
+    <div class="about-box">
+
+        <h3>I'm <span>Nishant Rana</span></h3>
+
+        <p>
+            I am a creative and technology enthusiast
+            who enjoys programming, web development
+            and exploring innovative digital ideas.
+
+            <br><br>
+
+            I am currently pursuing a Bachelor of
+            Information Technology (BIT) at Kathmandu
+            University, School of Engineering.
+
+            <br><br>
+
+            I love creating clean, modern and
+            user-friendly digital experiences.
+
+            <br><br>
+
+            I believe creativity, passion and consistency
+            are the keys to achieving great things.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= EDUCATION ================= -->
+
+<section class="education reveal" id="education">
+
+    <div class="section-label">02 / MY EDUCATION</div>
+
+    <h2 class="section-title">
+        Educational <span>Journey</span>
+    </h2>
+
+    <div class="education-container">
+
+        <!-- BACHELOR -->
+
+        <div class="education-card">
+
+            <div class="education-icon">🎓</div>
+
+            <h3>
+                Bachelor of <span>Information Technology</span>
+            </h3>
+
+            <h4>
+                Kathmandu University - School of Engineering
+            </h4>
+
+            <p>
+                Currently pursuing a Bachelor's degree in
+                Information Technology at Kathmandu University,
+                School of Engineering.
+
+                Focused on developing programming skills,
+                technical knowledge and practical IT expertise.
+            </p>
+
+            <span class="education-year">
+                Currently Studying
+            </span>
+
+            <span class="education-status">
+                In Progress
+            </span>
+
+        </div>
+
+        <!-- +2 SCIENCE -->
+
+        <div class="education-card">
+
+            <div class="education-icon">🔬</div>
+
+            <h3>
+                Higher Secondary <span>Education (+2)</span>
+            </h3>
+
+            <h4>
+                Morning Glory Secondary School
+            </h4>
+
+            <p>
+                Successfully completed higher secondary education
+                with a Science background.
+
+                Developed a foundation in scientific concepts,
+                analytical thinking and problem-solving.
+            </p>
+
+            <span class="education-year">
+                Passed Out: 2082 BS
+            </span>
+
+        </div>
+
+        <!-- SEE -->
+
+        <div class="education-card">
+
+            <div class="education-icon">📚</div>
+
+            <h3>
+                Secondary Education <span>(SEE)</span>
+            </h3>
+
+            <h4>
+                Morning Glory Secondary School
+            </h4>
+
+            <p>
+                Successfully completed Secondary Education
+                Examination (SEE).
+
+                Built a strong academic foundation and
+                developed an interest in technology and learning.
+            </p>
+
+            <span class="education-year">
+                Passed Out: 2080 BS
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= SKILLS ================= -->
+
+<section class="skills reveal" id="skills">
+
+    <div class="section-label">03 / MY EXPERTISE</div>
+
+    <h2 class="section-title">
+        My <span>Skills</span>
+    </h2>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+
+            <div class="skill-icon">C</div>
+
+            <h3>C Programming</h3>
+
+            <p>Programming fundamentals</p>
+
+            <div class="skill-bar">
+                <span data-width="78%"></span>
+            </div>
+
+        </div>
+
+        <div class="skill-card">
+
+            <div class="skill-icon">C++</div>
+
+            <h3>C++</h3>
+
+            <p>Programming and logic</p>
+
+            <div class="skill-bar">
+                <span data-width="72%"></span>
+            </div>
+
+        </div>
+
+        <div class="skill-card">
+
+            <div class="skill-icon">JS</div>
+
+            <h3>JavaScript</h3>
+
+            <p>Interactive websites</p>
+
+            <div class="skill-bar">
+                <span data-width="75%"></span>
+            </div>
+
+        </div>
+
+        <div class="skill-card">
+
+            <div class="skill-icon">&lt;/&gt;</div>
+
+            <h3>HTML</h3>
+
+            <p>Web structure</p>
+
+            <div class="skill-bar">
+                <span data-width="88%"></span>
+            </div>
+
+        </div>
+
+        <div class="skill-card">
+
+            <div class="skill-icon">#</div>
+
+            <h3>CSS</h3>
+
+            <p>Modern web design</p>
+
+            <div class="skill-bar">
+                <span data-width="84%"></span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section class="reveal" id="contact">
+
+    <div class="section-label">04 / CONTACT</div>
+
+    <h2 class="section-title">
+        Let's <span>Connect</span>
+    </h2>
+
+    <div class="contact-box">
+
+        <h3>
+            Have an Idea?
+            <span>Let's Talk.</span>
+        </h3>
+
+        <p>
+            Feel free to contact me.
+            I would love to hear from you.
+        </p>
+
+        <div class="contact-details">
+
+            <a href="tel:+9779764426531" class="phone-number">
+                ☎ +977 9764426531
+            </a>
+
+            <div class="contact-buttons">
+
+                <a href="tel:+9779764426531"
+                   class="btn call-btn">
+                    ☎ Call Now
+                </a>
+
+                <a href="mailto:nishantrana26531@gmail.com"
+                   class="btn primary">
+                    Send Email ↗
+                </a>
+
+                <a href="https://wa.me/9779764426531?text=Hello%20Nishant"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn secondary">
+                    WhatsApp ↗
+                </a>
+
+                <a href="https://github.com/nishantrana26531"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn secondary">
+                    GitHub ↗
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <h3>NR<span>.</span></h3>
+
+    <p>
+        © <span id="year"></span>
+        Nishant Rana. All Rights Reserved.
+    </p>
+
+    <p>Designed with Creativity ❤️</p>
+
+</footer>
+
+<!-- ================= BACK TO TOP ================= -->
+
+<button class="top-btn" id="topBtn" aria-label="Back to top">
+    ↑
+</button>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+/* TYPING ANIMATION */
+
+const words = [
+    "Web Developer",
+    "Programmer",
+    "Creative Thinker",
+    "Tech Enthusiast"
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+
+    const current = words[wordIndex];
+
+    document.getElementById("typing").textContent =
+        current.substring(0, charIndex);
+
+    if (!deleting) {
+
+        charIndex++;
+
+        if (charIndex > current.length) {
+            deleting = true;
+            setTimeout(typeEffect, 1200);
+            return;
+        }
+
+    } else {
+
+        charIndex--;
+
+        if (charIndex < 0) {
+            charIndex = 0;
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+        }
+
+    }
+
+    setTimeout(typeEffect, deleting ? 45 : 100);
+}
+
+typeEffect();
+
+
+/* MOBILE MENU */
+
+const menuBtn = document.getElementById("menuBtn");
+const navbar = document.getElementById("navbar");
+
+menuBtn.addEventListener("click", () => {
+
+    navbar.classList.toggle("open");
+
+    menuBtn.textContent =
+        navbar.classList.contains("open") ? "✕" : "☰";
+
+});
+
+document.querySelectorAll("nav a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        navbar.classList.remove("open");
+        menuBtn.textContent = "☰";
+
+    });
+
+});
+
+
+/* SCROLL REVEAL AND SKILL BARS */
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+            entry.target.querySelectorAll(".skill-bar span")
+                .forEach(bar => {
+
+                    bar.style.width = bar.dataset.width;
+
+                });
+
+        }
+
+    });
+
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".reveal").forEach(section => {
+
+    observer.observe(section);
+
+});
+
+
+/* BACK TO TOP */
+
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+
+    topBtn.classList.toggle("show", window.scrollY > 400);
+
+});
+
+topBtn.addEventListener("click", () => {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+
+/* CURRENT YEAR */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
